@@ -1,0 +1,25 @@
+[package]
+name = "yuan-xmpp-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure-Rust zero-OpenSSL Enterprise Zero-Trust XMPP Server backed by PostgreSQL 19.0 (hufu + daguanjiu + heichiyuan)"
+
+[dependencies]
+base64.workspace = true
+blake3.workspace = true
+clap.workspace = true
+daguanjiu-core.workspace = true
+futures-util.workspace = true
+heichiyuan-core.workspace = true
+hex.workspace = true
+yuan-xmpp-proto.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-postgres.workspace = true
+tokio-tungstenite.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

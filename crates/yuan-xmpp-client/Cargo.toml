@@ -1,0 +1,25 @@
+[package]
+name = "yuan-xmpp-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure-Rust cross-platform Zero-Trust XMPP Client with 3-pane ratatui TUI, embedded localhost Web GUI, and scriptable CLI"
+
+[dependencies]
+base64.workspace = true
+blake3.workspace = true
+clap.workspace = true
+crossterm.workspace = true
+daguanjiu-core.workspace = true
+heichiyuan-core.workspace = true
+hex.workspace = true
+yuan-xmpp-proto.workspace = true
+ratatui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+yuan-xmpp-server = { path = "../yuan-xmpp-server" }
+tokio-postgres.workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "yuan-xmpp-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure-Rust XMPP RFC 6120 / XEP-0045 / XEP-0313 stanza model and Zero-Trust XML extensions for daguanjiu and heichiyuan"
+
+[dependencies]
+base64.workspace = true
+quick-xml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

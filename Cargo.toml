@@ -1,0 +1,36 @@
+[workspace]
+members = [
+    "crates/yuan-xmpp-proto",
+    "crates/yuan-xmpp-server",
+    "crates/yuan-xmpp-client",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/bunko666-cloud/yuan-xmpp"
+authors = ["kanazawa bunko <bunko666-cloud@users.noreply.github.com>"]
+
+[workspace.dependencies]
+daguanjiu-core = { git = "https://github.com/bunko666-cloud/daguanjiu.git", tag = "v0.1.0" }
+heichiyuan-core = { git = "https://github.com/bunko666-cloud/heichiyuan.git", tag = "v0.1.0" }
+yuan-xmpp-proto = { path = "crates/yuan-xmpp-proto" }
+base64 = "0.22"
+blake3 = { version = "1", default-features = false, features = ["std", "pure"] }
+clap = { version = "4", features = ["derive", "env"] }
+crossterm = "0.28"
+futures-util = "0.3"
+hex = "0.4"
+quick-xml = "0.37"
+rand = "0.8"
+ratatui = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-postgres = { version = "0.7", features = ["with-serde_json-1"] }
+tokio-tungstenite = { version = "0.26", default-features = false, features = ["handshake"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

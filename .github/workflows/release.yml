@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            asset_arch: linux-x86_64
+          - os: macos-15
+            target: aarch64-apple-darwin
+            asset_arch: macos-arm64
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            asset_arch: macos-x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+      - name: Build release binaries
+        run: cargo build --release --workspace --target ${{ matrix.target }}
+      - name: Package tarball
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          PKG="yuan-xmpp-${TAG}-${{ matrix.asset_arch }}"
+          mkdir -p "dist/${PKG}"
+          cp "target/${{ matrix.target }}/release/yuan-xmpp-server" "dist/${PKG}/"
+          cp "target/${{ matrix.target }}/release/yuan-xmpp-client" "dist/${PKG}/"
+          cp README.md THIRD_PARTY_NOTICES.md LICENSE-MIT "dist/${PKG}/"
+          cp -r migrations "dist/${PKG}/"
+          tar -C dist -czf "dist/${PKG}.tar.gz" "${PKG}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yuan-xmpp-${{ matrix.asset_arch }}
+          path: dist/*.tar.gz
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Generate SHA256SUMS.txt
+        working-directory: artifacts
+        run: |
+          sha256sum *.tar.gz > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" artifacts/* --repo "${GITHUB_REPOSITORY}" \
+            --title "yuan-xmpp ${GITHUB_REF_NAME}" \
+            --notes "Pure-Rust zero-OpenSSL Enterprise Zero-Trust Anti-Fraud XMPP Server and Client integrating hufu, daguanjiu, and heichiyuan on PostgreSQL 19.0."
